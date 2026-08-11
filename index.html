@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>diva™ — brand guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,200;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --black:#080808;
+  --surface:#111111;
+  --surface2:#161616;
+  --surface3:#1c1c1c;
+  --border:#1e1e1e;
+  --border2:#2a2a2a;
+  --text:#f0ece4;
+  --text2:#8a8680;
+  --text3:#4a4744;
+  --blue:#184EDD;
+  --blue-dim:rgba(24,78,221,0.09);
+  --blue-border:rgba(24,78,221,0.25);
+  --gold:#c8a86a;
+  --gold-dim:rgba(200,168,106,0.09);
+  --pink:#FF2D78;
+  --pink-dim:rgba(255,45,120,0.09);
+  --pink-border:rgba(255,45,120,0.25);
+  --green:#5a9e6f;
+  --cream:#f0ece4;
+}
+
+html{font-size:15px;scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+.bg-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,8,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center;padding:0 48px;justify-content:space-between}
+.bn-logo{display:flex;align-items:baseline;gap:2px;font-size:16px;font-weight:300;letter-spacing:3px;color:var(--text);text-decoration:none}
+.bn-logo-ai{font-size:9px;font-weight:500;color:var(--blue);letter-spacing:1px;position:relative;top:-3px}
+.bn-links{display:flex;gap:28px}
+.bn-links a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);text-decoration:none;transition:color 0.2s}
+.bn-links a:hover{color:var(--text)}
+
+/* PAGE */
+.page{max-width:1080px;margin:0 auto;padding:100px 56px 120px}
+
+/* CHAPTER HEADER */
+.chapter{margin-bottom:80px}
+.ch-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.ch-title{font-size:clamp(28px,4vw,48px);font-weight:200;letter-spacing:-0.5px;line-height:1.1;margin-bottom:8px}
+.ch-sub{font-size:14px;color:var(--text2);max-width:560px;line-height:1.75;margin-top:16px}
+.ch-rule{height:1px;background:var(--border);margin:32px 0 48px}
+
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:100px 56px 56px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:0.25}
+.cover-glow{position:absolute;top:30%;left:40%;width:700px;height:700px;background:radial-gradient(circle,rgba(24,78,221,0.1) 0%,transparent 60%);pointer-events:none}
+.cover-top{position:relative;z-index:2}
+.cover-eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--text3);margin-bottom:48px}
+.cover-logo{margin-bottom:32px}
+.logo-lockup{display:flex;align-items:flex-end;gap:6px;line-height:1}
+.logo-word{font-size:clamp(80px,12vw,140px);font-weight:200;letter-spacing:4px;color:var(--text)}
+.logo-ai-super{font-size:clamp(20px,3vw,36px);font-weight:500;color:var(--blue);letter-spacing:1px;margin-bottom:clamp(12px,2vw,22px)}
+.logo-tm{font-size:clamp(14px,2vw,20px);color:var(--text3);margin-bottom:clamp(10px,1.5vw,18px)}
+.cover-tagline{font-size:clamp(16px,2vw,22px);font-weight:300;color:var(--text2);font-style:italic;max-width:560px;line-height:1.6;margin-top:8px}
+.cover-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;padding-top:48px;border-top:1px solid var(--border)}
+.cover-meta{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px;line-height:2}
+.cover-version{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);border:1px solid var(--border2);padding:5px 12px}
+
+/* IDENTITY OVERVIEW */
+.identity-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:40px}
+.id-cell{background:var(--surface);padding:32px;display:flex;flex-direction:column;gap:10px}
+.id-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+.id-value{font-size:15px;font-weight:300;color:var(--text);line-height:1.55}
+.id-value em{font-style:italic;color:var(--text2)}
+
+/* LOGO SYSTEM */
+.logo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);margin-bottom:1px}
+.logo-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 40px;gap:16px;min-height:220px;position:relative}
+.lc-black{background:var(--black)}
+.lc-surface{background:var(--surface)}
+.lc-blue{background:var(--blue)}
+.lc-white{background:var(--cream)}
+.lc-mid{background:#1a1a2e}
+.lc-charcoal{background:#1c1c1c}
+.lc-logo{display:flex;align-items:baseline;gap:3px}
+.lc-word{font-size:36px;font-weight:200;letter-spacing:4px;line-height:1}
+.lc-ai{font-size:10px;font-weight:500;letter-spacing:1px;position:relative;top:-8px}
+.lc-tm{font-size:8px;position:relative;top:-9px}
+.on-dark .lc-word{color:var(--cream)}
+.on-dark .lc-ai{color:var(--blue)}
+.on-dark .lc-tm{color:rgba(240,236,228,0.3)}
+.on-blue .lc-word{color:#ffffff}
+.on-blue .lc-ai{color:rgba(255,255,255,0.6)}
+.on-blue .lc-tm{color:rgba(255,255,255,0.4)}
+.on-light .lc-word{color:var(--black)}
+.on-light .lc-ai{color:var(--blue)}
+.on-light .lc-tm{color:rgba(8,8,8,0.3)}
+.lc-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;position:absolute;bottom:16px;left:0;right:0;text-align:center}
+.on-dark .lc-label{color:rgba(255,255,255,0.2)}
+.on-blue .lc-label{color:rgba(255,255,255,0.4)}
+.on-light .lc-label{color:rgba(0,0,0,0.2)}
+.logo-rule{background:var(--surface);border:1px solid var(--border);border-top:none;padding:20px 28px;margin-bottom:40px}
+.lr-text{font-size:12px;color:var(--text3);line-height:1.7}
+.lr-text strong{color:var(--text2);font-weight:400}
+
+/* LOGO SIZES */
+.size-row{display:flex;align-items:stretch;border-left:1px solid var(--border);border-top:1px solid var(--border);margin-bottom:24px;flex-wrap:wrap}
+.size-cell{padding:28px 32px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:16px;align-items:flex-start;flex:1;min-width:180px}
+.size-logo{display:flex;align-items:baseline;gap:2px;line-height:1}
+.sz-word{font-weight:200;letter-spacing:3px;color:var(--text)}
+.sz-ai{font-weight:500;color:var(--blue);position:relative}
+.sc-xl .sz-word{font-size:48px}.sc-xl .sz-ai{font-size:13px;top:-10px}
+.sc-lg .sz-word{font-size:32px}.sc-lg .sz-ai{font-size:9px;top:-7px}
+.sc-md .sz-word{font-size:20px}.sc-md .sz-ai{font-size:6px;top:-4px}
+.sc-sm .sz-word{font-size:14px}.sc-sm .sz-ai{font-size:4px;top:-3px}
+.size-spec{font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px}
+.size-use{font-size:11px;color:var(--text3)}
+
+/* CLEARSPACE */
+.clearspace-demo{background:var(--surface);border:1px solid var(--border);padding:64px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative}
+.cs-inner{border:1px dashed rgba(24,78,221,0.3);padding:32px 56px;position:relative}
+.cs-logo{display:flex;align-items:baseline;gap:3px}
+.cs-word{font-size:40px;font-weight:200;letter-spacing:4px;color:var(--text)}
+.cs-ai{font-size:11px;font-weight:500;color:var(--blue);position:relative;top:-9px}
+.cs-annotation{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1px;color:rgba(24,78,221,0.5);position:absolute}
+.cs-top{top:-14px;left:50%;transform:translateX(-50%)}
+.cs-left{left:-52px;top:50%;transform:translateY(-50%) rotate(-90deg)}
+.cs-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--blue);opacity:0.5}
+
+/* LOGO DO/DON'T */
+.logo-donts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);margin-bottom:40px}
+.ld-cell{background:var(--surface2);padding:32px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-height:160px;position:relative}
+.ld-ex{display:flex;align-items:baseline;gap:3px;opacity:0.6}
+.ld-dont-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#b44040;position:absolute;top:12px;left:16px}
+.ld-desc{font-size:11px;color:var(--text3);text-align:center;line-height:1.5}
+.ld-strike{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ld-strike::after{content:'';position:absolute;top:50%;left:16px;right:16px;height:1px;background:rgba(180,64,64,0.35);transform:rotate(-8deg)}
+
+/* COLORS */
+.color-primary{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin-bottom:1px}
+.color-secondary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:24px}
+.swatch{display:flex;flex-direction:column}
+.swatch-color{height:140px;width:100%;position:relative}
+.swatch-dot{position:absolute;bottom:12px;right:12px;width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,0.2)}
+.swatch-info{padding:16px 18px;background:var(--surface2)}
+.si-name{font-size:13px;font-weight:400;color:var(--text);margin-bottom:3px}
+.si-hex{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);margin-bottom:6px;letter-spacing:1px}
+.si-rgb{font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.5px;margin-bottom:6px}
+.si-role{font-size:11px;color:var(--text3);line-height:1.5}
+.color-usage{background:var(--surface);border:1px solid var(--border);border-top:none;padding:24px 28px;margin-bottom:16px}
+.cu-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cu-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.cu-desc{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* COLOR RATIOS */
+.ratio-bar{display:flex;height:12px;border-radius:2px;overflow:hidden;margin:12px 0 8px;gap:1px}
+.ratio-seg{height:100%;display:flex;align-items:center;justify-content:center}
+.ratio-seg-black{background:var(--black);border:1px solid var(--border2);flex:70}
+.ratio-seg-surface{background:var(--surface2);flex:20}
+.ratio-seg-blue{background:var(--blue);flex:7}
+.ratio-seg-gold{background:var(--gold);flex:3}
+.ratio-legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.rl-item{display:flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.5px}
+.rl-dot{width:8px;height:8px;border-radius:1px;flex-shrink:0}
+
+/* TINTS */
+.tints-row{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:var(--border);margin-bottom:12px}
+.tint-cell{height:40px;display:flex;align-items:flex-end;justify-content:flex-start;padding:4px}
+.tint-pct{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:0;color:rgba(255,255,255,0.4)}
+.tint-pct.dark{color:rgba(0,0,0,0.4)}
+.tints-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+
+/* TYPOGRAPHY */
+.type-scale{border:1px solid var(--border);margin-bottom:24px}
+.ts-row{padding:28px 32px;border-bottom:1px solid var(--border);display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.ts-row:last-child{border-bottom:none}
+.ts-sample{flex:1}
+.ts-meta{flex-shrink:0;text-align:right}
+.ts-name{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.ts-spec{font-family:'DM Mono',monospace;font-size:8px;color:var(--text3);line-height:1.8}
+.type-note{background:var(--surface);border:1px solid var(--border);border-top:none;padding:20px 28px;margin-bottom:40px;font-size:12px;color:var(--text3);line-height:1.7}
+.type-note strong{color:var(--text2);font-weight:400}
+
+/* VOICE */
+.taglines-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:24px}
+.tagline-cell{background:var(--surface);padding:28px 32px;display:flex;flex-direction:column;gap:10px}
+.tl-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+.tl-text{font-size:16px;font-weight:300;color:var(--text);line-height:1.5;font-style:italic}
+.tl-primary{border-top:2px solid var(--blue)}
+
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:40px}
+.voice-do{background:var(--surface);padding:32px}
+.voice-dont{background:var(--surface2);padding:32px}
+.voice-header{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.voice-do .voice-header{color:var(--blue)}
+.voice-dont .voice-header{color:#b44040}
+.voice-item{font-size:13px;color:var(--text2);display:flex;gap:10px;line-height:1.6;margin-bottom:12px}
+.voice-item:last-child{margin-bottom:0}
+.voice-item.do::before{content:'→';color:var(--blue);font-family:'DM Mono',monospace;font-size:10px;flex-shrink:0;margin-top:2px}
+.voice-item.dont::before{content:'×';color:#b44040;font-family:'DM Mono',monospace;font-size:10px;flex-shrink:0;margin-top:2px}
+
+/* NUMBERS / STATS */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:40px}
+.stat-cell{background:var(--surface);padding:28px 24px}
+.stat-num{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--blue);letter-spacing:-1px;line-height:1;margin-bottom:8px}
+.stat-label{font-size:11px;color:var(--text3);line-height:1.5}
+.stat-note{font-family:'DM Mono',monospace;font-size:8px;color:var(--text3);letter-spacing:0.5px;margin-top:6px}
+
+/* MARKETING APPS */
+.marketing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.mkt-card{border:1px solid var(--border);overflow:hidden}
+.mkt-card-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
+
+/* Social dark card */
+.social-dark{background:var(--black);padding:28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.sd-eyebrow{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.sd-headline{font-size:18px;font-weight:300;color:var(--text);line-height:1.4;margin-bottom:6px;font-style:italic}
+.sd-sub{font-size:12px;color:var(--text2);margin-bottom:20px}
+.sd-stat-row{display:flex;gap:24px;align-items:flex-end}
+.sd-stat{display:flex;flex-direction:column;gap:2px}
+.sd-num{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--blue)}
+.sd-stat-label{font-size:9px;color:var(--text3);letter-spacing:0.5px}
+.sd-logo{display:flex;align-items:baseline;gap:2px;font-size:12px;font-weight:300;letter-spacing:3px;color:var(--text2)}
+.sd-logo-ai{font-size:6px;font-weight:500;color:var(--blue);position:relative;top:-2px}
+
+/* Social light card */
+.social-light{background:var(--cream);padding:28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.sl-eyebrow{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:rgba(8,8,8,0.3);margin-bottom:16px}
+.sl-headline{font-size:18px;font-weight:300;color:var(--black);line-height:1.4;margin-bottom:6px;font-style:italic}
+.sl-sub{font-size:11px;color:rgba(8,8,8,0.5);margin-bottom:20px}
+.sl-stat-row{display:flex;gap:24px;align-items:flex-end}
+.sl-stat{display:flex;flex-direction:column;gap:2px}
+.sl-num{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--blue)}
+.sl-stat-label{font-size:9px;color:rgba(8,8,8,0.4);letter-spacing:0.5px}
+.sl-logo{display:flex;align-items:baseline;gap:2px;font-size:12px;font-weight:300;letter-spacing:3px;color:rgba(8,8,8,0.5)}
+.sl-logo-ai{font-size:6px;font-weight:500;color:var(--blue);position:relative;top:-2px}
+
+/* Email template */
+.email-mock{background:var(--surface);border:1px solid var(--border)}
+.em-header{background:var(--black);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.em-logo{display:flex;align-items:baseline;gap:2px;font-size:14px;font-weight:300;letter-spacing:3px;color:var(--text)}
+.em-logo-ai{font-size:7px;font-weight:500;color:var(--blue);position:relative;top:-3px}
+.em-eyebrow{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+.em-body{padding:28px 24px}
+.em-title{font-size:17px;font-weight:300;color:var(--text);margin-bottom:8px;line-height:1.4}
+.em-sub{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:20px}
+.em-cta{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--black);background:var(--blue);padding:10px 20px;text-decoration:none;border-radius:2px}
+.em-score-row{display:flex;gap:16px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.em-score-item{display:flex;flex-direction:column;gap:4px}
+.em-score-num{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--blue)}
+.em-score-label{font-size:10px;color:var(--text3)}
+
+/* Trade show card */
+.tradeshow-card{background:var(--black);border:1px solid var(--border);padding:32px;display:flex;flex-direction:column;gap:20px}
+.ts-card-eyebrow{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--text3)}
+.ts-card-tagline{font-size:16px;font-weight:200;color:var(--text2);font-style:italic;line-height:1.5}
+.ts-card-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)}
+.ts-stat{background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:4px}
+.ts-stat-num{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--blue);line-height:1}
+.ts-stat-label{font-size:9px;color:var(--text3);line-height:1.4}
+.ts-card-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border)}
+.ts-card-logo{display:flex;align-items:baseline;gap:2px;font-size:14px;font-weight:300;letter-spacing:3px;color:var(--text)}
+.ts-card-logo-ai{font-size:7px;font-weight:500;color:var(--blue);position:relative;top:-3px}
+.ts-card-sub{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+
+/* UI COMPONENTS */
+.btn-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;border-radius:3px;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--blue);color:var(--black);font-weight:500}
+.btn-secondary{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost{background:transparent;color:var(--text3);border:1px solid var(--border)}
+
+.pill-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:2px;display:inline-flex;align-items:center;gap:5px}
+.pill-blue{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)}
+.pill-gold{background:rgba(200,168,106,0.1);color:var(--gold);border:1px solid rgba(200,168,106,0.2)}
+.pill-green{background:rgba(90,158,111,0.1);color:var(--green);border:1px solid rgba(90,158,111,0.2)}
+.pill-muted{background:rgba(255,255,255,0.03);color:var(--text2);border:1px solid var(--border2)}
+.pill-ghost{background:transparent;color:var(--text3);border:1px solid var(--border)}
+
+/* OP SCORE */
+.score-demos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:24px}
+.score-cell{background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:10px}
+.score-display{display:flex;align-items:center;gap:10px}
+.score-num{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;min-width:36px}
+.score-bar{flex:1;height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+.score-fill{height:100%;border-radius:2px}
+.score-num-high{color:var(--blue)}
+.score-num-mid{color:var(--gold)}
+.score-num-low{color:var(--text2)}
+.fill-high{background:var(--blue);width:97%}
+.fill-mid{background:var(--gold);width:76%}
+.fill-low{background:var(--text3);width:52%}
+.score-label{font-size:11px;color:var(--text3)}
+.score-tag{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:2px}
+.score-tag-high{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)}
+.score-tag-mid{background:rgba(200,168,106,0.1);color:var(--gold);border:1px solid rgba(200,168,106,0.2)}
+.score-tag-low{background:rgba(255,255,255,0.03);color:var(--text3);border:1px solid var(--border2)}
+.score-lot{font-size:11px;color:var(--text2);margin-top:4px}
+.score-meta{font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.5px}
+
+/* BORDER RADIUS */
+.radius-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.radius-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.radius-box{width:56px;height:56px;background:var(--surface2);border:1px solid var(--border2)}
+.radius-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;text-align:center}
+
+/* IMAGERY */
+.imagery-section{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:24px}
+.img-cell{padding:28px}
+.img-cell.do-cell{background:var(--surface)}
+.img-cell.dont-cell{background:var(--surface2)}
+.img-cell-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:4px 10px;border-radius:2px;display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-bottom:16px}
+.img-do-label{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border)}
+.img-dont-label{background:rgba(180,60,60,0.08);color:#b44040;border:1px solid rgba(180,60,60,0.2)}
+.img-item{font-size:13px;color:var(--text2);display:flex;gap:10px;line-height:1.6;margin-bottom:8px}
+.img-item:last-child{margin-bottom:0}
+.img-item.do::before{content:'→';color:var(--blue);font-family:'DM Mono',monospace;font-size:10px;flex-shrink:0;margin-top:2px}
+.img-item.dont::before{content:'×';color:#b44040;font-family:'DM Mono',monospace;font-size:10px;flex-shrink:0;margin-top:2px}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:40px}
+.tier-cell{background:var(--surface);padding:28px 24px;position:relative}
+.tier-cell.featured{background:#0d1628;border:1px solid var(--blue-border)}
+.tier-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.tier-name{font-size:20px;font-weight:200;color:var(--text);letter-spacing:1px;margin-bottom:4px}
+.tier-sub{font-size:11px;color:var(--text3);margin-bottom:20px}
+.tier-price{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;color:var(--text);line-height:1;margin-bottom:4px}
+.tier-price span{font-size:12px;color:var(--text3);font-weight:300}
+.tier-rule{height:1px;background:var(--border);margin:20px 0}
+.tier-feature{font-size:12px;color:var(--text2);display:flex;gap:8px;margin-bottom:8px;line-height:1.5}
+.tier-feature::before{content:'+';font-family:'DM Mono',monospace;color:var(--blue);flex-shrink:0;font-size:11px;margin-top:1px}
+.tier-feature.minus::before{content:'—';color:var(--text3)}
+.tier-badge{position:absolute;top:12px;right:12px;font-family:'DM Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border);border-radius:2px}
+
+/* FOOTER */
+.brand-footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.bf-logo{display:flex;align-items:baseline;gap:2px;font-size:14px;font-weight:300;letter-spacing:3px;color:var(--text)}
+.bf-logo-ai{font-size:7px;font-weight:500;color:var(--blue);position:relative;top:-3px}
+.bf-meta{font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;text-align:right;line-height:1.8}
+
+/* SECTION ANCHOR */
+section{scroll-margin-top:72px}
+
+/* UTILITY */
+.note{background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--blue);padding:16px 20px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:32px}
+.note strong{color:var(--text);font-weight:400}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="bg-nav">
+  <a class="bn-logo" href="#">diva<span class="bn-logo-ai">ai</span></a>
+  <div class="bn-links">
+    <a href="#identity">identity</a>
+    <a href="#logo">logo</a>
+    <a href="#color">color</a>
+    <a href="#type">type</a>
+    <a href="#voice">voice</a>
+    <a href="#marketing">marketing</a>
+    <a href="#ui">ui</a>
+    <a href="#imagery">imagery</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-top">
+    <div class="cover-eyebrow">united national consumer suppliers · brand standards · external</div>
+    <div class="cover-logo">
+      <div class="logo-lockup">
+        <span class="logo-word">diva</span><span class="logo-ai-super">ai</span><span class="logo-tm">™</span>
+      </div>
+    </div>
+    <div class="cover-tagline">deal intelligence &amp; vendor analytics</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      brand guide · external standards<br>
+      fort lauderdale, florida<br>
+      united national consumer suppliers
+    </div>
+    <div class="cover-version">v2.0 · 2026</div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- 01 IDENTITY -->
+<section id="identity">
+  <div class="chapter">
+    <div class="ch-num">01</div>
+    <h2 class="ch-title">Brand Identity</h2>
+    <p class="ch-sub">What diva is, who it serves, and how it positions itself externally.</p>
+    <div class="ch-rule"></div>
+
+    <div class="identity-grid">
+      <div class="id-cell">
+        <div class="id-label">what it is</div>
+        <div class="id-value">The private intelligence network for retail closeout. A sales intelligence platform that surfaces the right deal, to the right buyer, before anyone else knows it exists.</div>
+      </div>
+      <div class="id-cell">
+        <div class="id-label">who it serves</div>
+        <div class="id-value"><strong>Vendors</strong> — suppliers, distributors, and manufacturers with excess inventory looking for qualified buyers.<br><br><strong>Buyers</strong> — wholesale buyers, resellers, and retailers searching for scored, ranked closeout deals.</div>
+      </div>
+      <div class="id-cell">
+        <div class="id-label">powered by</div>
+        <div class="id-value">UNCS — United National Consumer Suppliers. Fort Lauderdale, FL. Founded 2002. Federally certified minority-owned. diva is the intelligence layer; UNCS is the operator.</div>
+      </div>
+      <div class="id-cell">
+        <div class="id-label">launched</div>
+        <div class="id-value">October 2025. The platform scored 3.1 million deals and identified over $1B in product value in its first months of operation.</div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-num">3.1M</div>
+        <div class="stat-label">offers in network</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1.26M</div>
+        <div class="stat-label">scored opportunities</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">49.7×</div>
+        <div class="stat-label">avg product multiplier</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$1B+</div>
+        <div class="stat-label">product uncovered — month 1</div>
+      </div>
+    </div>
+
+    <div class="note"><strong>Using numbers in brand materials:</strong> always lead with the data. $1B+, 49.7×, 3.1M — these are the story. Never bury them. State them in the first sentence whenever possible.</div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section id="logo">
+  <div class="chapter">
+    <div class="ch-num">02</div>
+    <h2 class="ch-title">Logo System</h2>
+    <p class="ch-sub">The wordmark, clearspace rules, approved sizes, and color variants.</p>
+    <div class="ch-rule"></div>
+
+    <div class="ch-num" style="margin-bottom:16px">wordmark</div>
+    <div class="logo-grid">
+      <div class="logo-cell lc-black on-dark">
+        <div class="lc-logo"><span class="lc-word">diva</span><span class="lc-ai">ai</span><span class="lc-tm">™</span></div>
+        <div class="lc-label">on black — primary</div>
+      </div>
+      <div class="logo-cell lc-surface on-dark">
+        <div class="lc-logo"><span class="lc-word">diva</span><span class="lc-ai">ai</span><span class="lc-tm">™</span></div>
+        <div class="lc-label">on surface</div>
+      </div>
+      <div class="logo-cell lc-charcoal on-dark">
+        <div class="lc-logo"><span class="lc-word">diva</span><span class="lc-ai">ai</span><span class="lc-tm">™</span></div>
+        <div class="lc-label">on dark surface</div>
+      </div>
+      <div class="logo-cell lc-blue on-blue">
+        <div class="lc-logo"><span class="lc-word">diva</span><span class="lc-ai">ai</span><span class="lc-tm">™</span></div>
+        <div class="lc-label">on blue</div>
+      </div>
+      <div class="logo-cell lc-white on-light">
+        <div class="lc-logo"><span class="lc-word">diva</span><span class="lc-ai">ai</span><span class="lc-tm">™</span></div>
+        <div class="lc-label">on light / print</div>
+      </div>
+    </div>
+    <div class="logo-rule">
+      <div class="lr-text">
+        The wordmark is always set in <strong>DM Sans weight 200</strong>, letter-spacing 4px, with the <strong>"ai" superscript in DM Sans weight 500, diva blue</strong>. The ™ is ghosted at 30% opacity and never emphasized. Always lowercase — "diva" not "DIVA."
+      </div>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:40px">clearspace</div>
+    <div class="clearspace-demo">
+      <div class="cs-inner">
+        <div class="cs-annotation cs-top">— x-height of "d" —</div>
+        <div class="cs-annotation cs-left">x-height</div>
+        <div class="cs-logo">
+          <span class="cs-word">diva</span><span class="cs-ai">ai</span>
+        </div>
+      </div>
+    </div>
+    <div class="note">Minimum clearspace equals the x-height of the "d" on all four sides. Nothing — no text, no icons, no other brand marks — enters this zone.</div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:40px">size scale</div>
+    <div class="size-row">
+      <div class="size-cell sc-xl">
+        <div class="size-logo"><span class="sz-word">diva</span><span class="sz-ai">ai</span></div>
+        <div class="size-spec">48px · XL</div>
+        <div class="size-use">hero sections, cover pages, large-format print</div>
+      </div>
+      <div class="size-cell sc-lg">
+        <div class="size-logo"><span class="sz-word">diva</span><span class="sz-ai">ai</span></div>
+        <div class="size-spec">32px · LG</div>
+        <div class="size-use">feature sections, email headers, social cards</div>
+      </div>
+      <div class="size-cell sc-md">
+        <div class="size-logo"><span class="sz-word">diva</span><span class="sz-ai">ai</span></div>
+        <div class="size-spec">20px · MD</div>
+        <div class="size-use">navigation bars, page headers, footers</div>
+      </div>
+      <div class="size-cell sc-sm">
+        <div class="size-logo"><span class="sz-word">diva</span><span class="sz-ai">ai</span></div>
+        <div class="size-spec">14px · SM · minimum</div>
+        <div class="size-use">legal lines, watermarks, metadata — never smaller</div>
+      </div>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:40px">what not to do</div>
+    <div class="logo-donts">
+      <div class="ld-cell">
+        <div class="ld-dont-label">× don't</div>
+        <div class="ld-ex" style="font-size:32px;font-weight:700;letter-spacing:4px;color:var(--text)">DIVA</div>
+        <div class="ld-strike"></div>
+        <div class="ld-desc">never all-caps in running text or the wordmark</div>
+      </div>
+      <div class="ld-cell">
+        <div class="ld-dont-label">× don't</div>
+        <div class="ld-ex" style="font-size:32px;font-weight:700;letter-spacing:4px;color:var(--text)">diva</div>
+        <div class="ld-strike"></div>
+        <div class="ld-desc">never bold the main word — always 200 weight</div>
+      </div>
+      <div class="ld-cell">
+        <div class="ld-dont-label">× don't</div>
+        <div class="ld-ex" style="font-size:32px;font-weight:200;letter-spacing:4px;background:linear-gradient(135deg,#FF2D78,#184EDD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">diva</div>
+        <div class="ld-strike"></div>
+        <div class="ld-desc">no gradient fills on the wordmark itself</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR -->
+<section id="color">
+  <div class="chapter">
+    <div class="ch-num">03</div>
+    <h2 class="ch-title">Color System</h2>
+    <p class="ch-sub">Primary and secondary palettes, tints, and usage ratios for all contexts.</p>
+    <div class="ch-rule"></div>
+
+    <div class="ch-num" style="margin-bottom:16px">primary palette</div>
+    <div class="color-primary">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#080808"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">diva black</div>
+          <div class="si-hex">#080808</div>
+          <div class="si-rgb">RGB 8, 8, 8</div>
+          <div class="si-role">primary background. the default canvas for every surface.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#184EDD"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">diva blue</div>
+          <div class="si-hex">#184EDD</div>
+          <div class="si-rgb">RGB 24, 78, 221</div>
+          <div class="si-role">the only accent. always intentional — never decorative.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#f0ece4"><div class="swatch-dot" style="border-color:rgba(0,0,0,0.15)"></div></div>
+        <div class="swatch-info" style="background:#f0ece4;border-top:1px solid #d8d4cc">
+          <div class="si-name" style="color:#080808">diva cream</div>
+          <div class="si-hex" style="color:#6b665e">#f0ece4</div>
+          <div class="si-rgb" style="color:#8a8680">RGB 240, 236, 228</div>
+          <div class="si-role" style="color:#8a8680">primary text on dark. warmer than white — intentionally human.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#111111"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">surface</div>
+          <div class="si-hex">#111111</div>
+          <div class="si-rgb">RGB 17, 17, 17</div>
+          <div class="si-role">card and panel backgrounds. one step above black.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1e1e1e"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">border</div>
+          <div class="si-hex">#1e1e1e</div>
+          <div class="si-rgb">RGB 30, 30, 30</div>
+          <div class="si-role">all dividers, grid lines, structural separators.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:1px">secondary palette</div>
+    <div class="color-secondary">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8a8680"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">muted text</div>
+          <div class="si-hex">#8a8680</div>
+          <div class="si-rgb">RGB 138, 134, 128</div>
+          <div class="si-role">supporting copy, captions, secondary labels.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4a4744"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">ghost text</div>
+          <div class="si-hex">#4a4744</div>
+          <div class="si-rgb">RGB 74, 71, 68</div>
+          <div class="si-role">timestamps, metadata, tertiary labels.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FF2D78"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">diva pink</div>
+          <div class="si-hex">#FF2D78</div>
+          <div class="si-rgb">RGB 255, 45, 120</div>
+          <div class="si-role">high-urgency alerts, campaign accents, new/hot badge treatments.</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#161616"><div class="swatch-dot"></div></div>
+        <div class="swatch-info">
+          <div class="si-name">surface 2</div>
+          <div class="si-hex">#161616</div>
+          <div class="si-rgb">RGB 22, 22, 22</div>
+          <div class="si-role">nested panels, alternate row backgrounds.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-usage">
+      <div class="cu-row">
+        <div>
+          <div class="cu-label">blue — usage rule</div>
+          <div class="cu-desc">CTAs, active states, op scores (high tier), links, the "ai" superscript, key data callouts. <strong>Never use blue for decorative fills.</strong> If something is blue, it means something — action, confirmation, or top-tier value.</div>
+        </div>
+        <div>
+          <div class="cu-label">pink — usage rule</div>
+          <div class="cu-desc">High-urgency signals, campaign launches, "new" and "hot" badge treatments. Use as a contrast accent against the dark field — never as a background fill. Pink competes with blue; only one should appear at a time.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:12px;margin-top:32px">surface ratios — dark mode</div>
+    <div class="ratio-bar">
+      <div class="ratio-seg ratio-seg-black"></div>
+      <div class="ratio-seg ratio-seg-surface"></div>
+      <div class="ratio-seg ratio-seg-blue"></div>
+    </div>
+    <div class="ratio-legend">
+      <div class="rl-item"><div class="rl-dot" style="background:#080808;border:1px solid #2a2a2a"></div>black — 70%</div>
+      <div class="rl-item"><div class="rl-dot" style="background:#161616"></div>surface — 20%</div>
+      <div class="rl-item"><div class="rl-dot" style="background:#184EDD"></div>blue — 5–8%</div>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:8px">blue tints</div>
+    <div class="tints-row">
+      <div class="tint-cell" style="background:#184EDD"><span class="tint-pct">100%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.9)"><span class="tint-pct">90%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.8)"><span class="tint-pct">80%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.7)"><span class="tint-pct">70%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.5)"><span class="tint-pct">50%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.3)"><span class="tint-pct">30%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.2)"><span class="tint-pct">20%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.12)"><span class="tint-pct">12%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.09)"><span class="tint-pct">9%</span></div>
+      <div class="tint-cell" style="background:rgba(24,78,221,0.04)"><span class="tint-pct">4%</span></div>
+    </div>
+    <div class="ch-num" style="margin-bottom:8px">pink tints</div>
+    <div class="tints-row">
+      <div class="tint-cell" style="background:#FF2D78"><span class="tint-pct">100%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.9)"><span class="tint-pct">90%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.8)"><span class="tint-pct">80%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.7)"><span class="tint-pct">70%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.5)"><span class="tint-pct">50%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.3)"><span class="tint-pct">30%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.2)"><span class="tint-pct">20%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.12)"><span class="tint-pct">12%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.09)"><span class="tint-pct">9%</span></div>
+      <div class="tint-cell" style="background:rgba(255,45,120,0.04)"><span class="tint-pct">4%</span></div>
+    </div>
+
+    <div class="note" style="margin-top:24px"><strong>Light mode / print:</strong> When printing on white — use diva black for text, diva blue for accents, diva cream background at reduced opacity (or white). Never use a full-color gradient background in print contexts.</div>
+  </div>
+</section>
+
+<!-- 04 TYPOGRAPHY -->
+<section id="type">
+  <div class="chapter">
+    <div class="ch-num">04</div>
+    <h2 class="ch-title">Typography</h2>
+    <p class="ch-sub">Two typefaces. DM Sans for all display and body. DM Mono for all data, labels, and interface elements.</p>
+    <div class="ch-rule"></div>
+
+    <div class="type-scale">
+      <div class="ts-row">
+        <div class="ts-sample">
+          <div style="font-size:72px;font-weight:200;letter-spacing:-1px;line-height:1.05;color:var(--text)">the intelligence layer<br>already working.</div>
+        </div>
+        <div class="ts-meta">
+          <div class="ts-name">display / h1</div>
+          <div class="ts-spec">
+            DM Sans · 200 weight<br>
+            48–120px<br>
+            −1px tracking<br>
+            1.05 leading
+          </div>
+        </div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-sample">
+          <div style="font-size:36px;font-weight:200;letter-spacing:-0.3px;line-height:1.2;color:var(--text)">Section titles and chapter heads</div>
+        </div>
+        <div class="ts-meta">
+          <div class="ts-name">heading / h2</div>
+          <div class="ts-spec">
+            DM Sans · 200 weight<br>
+            24–48px<br>
+            −0.3px tracking
+          </div>
+        </div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-sample">
+          <div style="font-size:15px;font-weight:300;line-height:1.7;color:var(--text2);max-width:480px">DM Sans 300 carries all body copy, descriptions, and explanatory text. comfortable at 14–16px. never go below 12px in any context.</div>
+        </div>
+        <div class="ts-meta">
+          <div class="ts-name">body</div>
+          <div class="ts-spec">
+            DM Sans · 300 weight<br>
+            14–16px<br>
+            1.7 leading
+          </div>
+        </div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-sample">
+          <div style="font-size:12px;font-weight:300;line-height:1.6;color:var(--text2)">Captions, supporting details, secondary descriptions at 12–13px.</div>
+        </div>
+        <div class="ts-meta">
+          <div class="ts-name">small body</div>
+          <div class="ts-spec">
+            DM Sans · 300 weight<br>
+            12–13px<br>
+            1.6 leading
+          </div>
+        </div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-sample">
+          <div style="font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:1px;color:var(--blue)">op score · 94.7 · active · #184EDD</div>
+        </div>
+        <div class="ts-meta">
+          <div class="ts-name">mono / data</div>
+          <div class="ts-spec">
+            DM Mono · 500 weight<br>
+            10–13px<br>
+            1–3px tracking
+          </div>
+        </div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-sample">
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text3)">deal intelligence &amp; vendor analytics · 2026</div>
+        </div>
+        <div class="ts-meta">
+          <div class="ts-name">mono / label</div>
+          <div class="ts-spec">
+            DM Mono · 300–400<br>
+            8–10px<br>
+            2–4px tracking · caps
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="type-note">
+      <strong>DM Sans</strong> handles all brand personality — headlines, body, display, taglines. Default weight is <strong>300 (light)</strong>; 200 for large display. Use 400 only for emphasis within body copy. Never bold (<strong>500+</strong>) except for a direct emphasis point. <strong>DM Mono</strong> is for everything data-related: scores, hex codes, timestamps, table headers, pill labels, and UI tags.
+    </div>
+  </div>
+</section>
+
+<!-- 05 VOICE -->
+<section id="voice">
+  <div class="chapter">
+    <div class="ch-num">05</div>
+    <h2 class="ch-title">Brand Voice &amp; Messaging</h2>
+    <p class="ch-sub">How diva speaks. The approved taglines and the rules that make every touchpoint sound like the same brand.</p>
+    <div class="ch-rule"></div>
+
+    <div class="ch-num" style="margin-bottom:16px">approved taglines</div>
+    <div class="taglines-grid">
+      <div class="tagline-cell tl-primary" style="grid-column:1/-1">
+        <div class="tl-label">primary</div>
+        <div class="tl-text" style="font-size:22px">people build relationships. machines learn patterns. diva connects both.</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tl-label">positioning</div>
+        <div class="tl-text">the private intelligence network for retail closeout.</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tl-label">vendor-facing</div>
+        <div class="tl-text">we know your buyer before they call you.</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tl-label">buyer-facing</div>
+        <div class="tl-text">stop searching. start finding.</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tl-label">problem frame</div>
+        <div class="tl-text">wholesale still runs on memory and spreadsheets. we fixed that.</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tl-label">product</div>
+        <div class="tl-text">every deal. already scored.</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tl-label">network effect</div>
+        <div class="tl-text">more vendors ⟺ more customers ⟺ more impact.</div>
+      </div>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:40px">voice rules</div>
+    <div class="voice-grid">
+      <div class="voice-do">
+        <div class="voice-header">diva does</div>
+        <div class="voice-item do">Lead with the data — $1B+, 49.7×, 3.1M. the numbers are the story.</div>
+        <div class="voice-item do">Use lowercase throughout — "diva" not "DIVA", "ai" not "AI" in the wordmark context.</div>
+        <div class="voice-item do">Be direct and specific — "outreach cycle under 7 days" not "faster turnaround."</div>
+        <div class="voice-item do">Let intelligence be the personality — calm, confident, never breathless.</div>
+        <div class="voice-item do">Use "we" when speaking from UNCS. Use "diva" when speaking about the platform.</div>
+        <div class="voice-item do">Short sentences in UI. Longer, richer prose in editorial and marketing contexts.</div>
+        <div class="voice-item do">End with a number, a specific action, or a direct claim. Never end on a vague promise.</div>
+      </div>
+      <div class="voice-dont">
+        <div class="voice-header">diva never</div>
+        <div class="voice-item dont">Uses "disrupting," "game-changing," "revolutionary," or "synergy."</div>
+        <div class="voice-item dont">Overpromises — diva is smart, not magic. stay grounded.</div>
+        <div class="voice-item dont">Uses all-caps for the brand name in running text — always lowercase "diva."</div>
+        <div class="voice-item dont">Uses passive voice — "diva surfaces the deal" not "deals are surfaced."</div>
+        <div class="voice-item dont">Adds exclamation points — confidence doesn't need them.</div>
+        <div class="voice-item dont">Uses competitor names, platform names, or third-party brand marks in branded materials.</div>
+        <div class="voice-item dont">Buries the number — lead with $1B+, then the explanation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 MARKETING APPLICATIONS -->
+<section id="marketing">
+  <div class="chapter">
+    <div class="ch-num">06</div>
+    <h2 class="ch-title">Marketing Applications</h2>
+    <p class="ch-sub">Every external touchpoint — digital, print, trade show, email — carries the same visual language.</p>
+    <div class="ch-rule"></div>
+
+    <div class="marketing-grid">
+      <!-- Social dark -->
+      <div class="mkt-card">
+        <div class="mkt-card-label">social card — dark · 1.91:1 · LinkedIn, Twitter/X, digital ads</div>
+        <div class="social-dark">
+          <div>
+            <div class="sd-eyebrow">deal intelligence · live</div>
+            <div class="sd-headline">wholesale still runs on memory<br>and spreadsheets. we fixed that.</div>
+            <div class="sd-sub">3.1M opportunities scored and ranked.</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div class="sd-stat-row">
+              <div class="sd-stat">
+                <div class="sd-num">49.7×</div>
+                <div class="sd-stat-label">avg product multiplier</div>
+              </div>
+              <div class="sd-stat">
+                <div class="sd-num">$1B+</div>
+                <div class="sd-stat-label">uncovered month 1</div>
+              </div>
+            </div>
+            <div class="sd-logo">diva<span class="sd-logo-ai">ai</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Social light -->
+      <div class="mkt-card">
+        <div class="mkt-card-label">social card — light · 1:1 · Instagram, square format</div>
+        <div class="social-light">
+          <div>
+            <div class="sl-eyebrow">diva intelligence feed</div>
+            <div class="sl-headline">every deal.<br>already scored.</div>
+            <div class="sl-sub">the private intelligence network for retail closeout.</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div class="sl-stat-row">
+              <div class="sl-stat">
+                <div class="sl-num">3.1M</div>
+                <div class="sl-stat-label">offers in network</div>
+              </div>
+            </div>
+            <div class="sl-logo">diva<span class="sl-logo-ai">ai</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email template -->
+    <div class="ch-num" style="margin-bottom:16px">email header template</div>
+    <div class="email-mock" style="margin-bottom:24px">
+      <div class="mkt-card-label">vendor notification email — weekly performance digest</div>
+      <div class="em-header">
+        <div class="em-logo">diva<span class="em-logo-ai">ai</span></div>
+        <div class="em-eyebrow">intelligence · 2026</div>
+      </div>
+      <div class="em-body">
+        <div class="em-title">vendor intelligence update — your inventory is being seen.</div>
+        <div class="em-sub">this week, your H&amp;B overstock lot received 841 views from qualified buyers. your diva op score moved from 91 to 97 — placing you in the top 3% of all active listings. here's what's driving it and what to do next.</div>
+        <a class="em-cta" href="#">view your dashboard →</a>
+        <div class="em-score-row">
+          <div class="em-score-item">
+            <div class="em-score-num">97</div>
+            <div class="em-score-label">current op score</div>
+          </div>
+          <div class="em-score-item">
+            <div class="em-score-num">841</div>
+            <div class="em-score-label">views this week</div>
+          </div>
+          <div class="em-score-item">
+            <div class="em-score-num">top 3%</div>
+            <div class="em-score-label">of active listings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trade show card -->
+    <div class="ch-num" style="margin-bottom:16px">trade show / event card</div>
+    <div class="tradeshow-card">
+      <div class="ts-card-eyebrow">the intelligence marketplace for retail closeout</div>
+      <div class="ts-card-tagline">people build relationships. machines learn patterns. diva connects both.</div>
+      <div class="ts-card-stats">
+        <div class="ts-stat">
+          <div class="ts-stat-num">$1B+</div>
+          <div class="ts-stat-label">product uncovered — month 1</div>
+        </div>
+        <div class="ts-stat">
+          <div class="ts-stat-num">49.7×</div>
+          <div class="ts-stat-label">avg product multiplier</div>
+        </div>
+        <div class="ts-stat">
+          <div class="ts-stat-num">3.1M</div>
+          <div class="ts-stat-label">scored opportunities</div>
+        </div>
+      </div>
+      <div class="ts-card-bottom">
+        <div class="ts-card-logo">diva<span class="ts-card-logo-ai">ai</span></div>
+        <div class="ts-card-sub">powered by uncs · fort lauderdale, fl</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:24px"><strong>Every external touchpoint:</strong> dark field, diva blue accents, DM Sans light, DM Mono for data. Always lead with a number or a specific claim. The stat is the hook — put it first, above the fold, in every format.</div>
+  </div>
+</section>
+
+<!-- 07 PRICING TIERS -->
+<section id="pricing">
+  <div class="chapter">
+    <div class="ch-num">07</div>
+    <h2 class="ch-title">Vendor Subscription Tiers</h2>
+    <p class="ch-sub">The three public tiers and how they're presented externally. Monthly, no commissions on sales.</p>
+    <div class="ch-rule"></div>
+
+    <div class="pricing-grid">
+      <div class="tier-cell">
+        <div class="tier-num">01 — starter</div>
+        <div class="tier-name">starter</div>
+        <div class="tier-sub">market entry</div>
+        <div class="tier-price">$499 <span>/ mo</span></div>
+        <div class="tier-rule"></div>
+        <div class="tier-feature">5 lot uploads per month</div>
+        <div class="tier-feature">diva scoring on all listings</div>
+        <div class="tier-feature">standard marketplace visibility</div>
+        <div class="tier-feature">monthly performance report</div>
+        <div class="tier-feature">onboarding support</div>
+        <div class="tier-feature minus">direct buyer messaging</div>
+        <div class="tier-feature minus">featured placement</div>
+      </div>
+      <div class="tier-cell featured">
+        <div class="tier-badge">most popular</div>
+        <div class="tier-num">02 — pro</div>
+        <div class="tier-name">pro</div>
+        <div class="tier-sub">growth</div>
+        <div class="tier-price">$1,299 <span>/ mo</span></div>
+        <div class="tier-rule"></div>
+        <div class="tier-feature">25 lot uploads per month</div>
+        <div class="tier-feature">priority diva scoring + ranking</div>
+        <div class="tier-feature">enhanced marketplace placement</div>
+        <div class="tier-feature">weekly analytics dashboard</div>
+        <div class="tier-feature">buyer interest notifications</div>
+        <div class="tier-feature">dedicated account support</div>
+        <div class="tier-feature minus">direct buyer messaging</div>
+      </div>
+      <div class="tier-cell">
+        <div class="tier-num">03 — elite</div>
+        <div class="tier-name">elite</div>
+        <div class="tier-sub">white glove</div>
+        <div class="tier-price">$2,499 <span>/ mo</span></div>
+        <div class="tier-rule"></div>
+        <div class="tier-feature">unlimited lot uploads</div>
+        <div class="tier-feature">featured placement — top of results</div>
+        <div class="tier-feature">direct buyer messaging</div>
+        <div class="tier-feature">real-time deal alerts</div>
+        <div class="tier-feature">custom category pages</div>
+        <div class="tier-feature">quarterly strategy review</div>
+        <div class="tier-feature">trade show co-presence (annual)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 UI ELEMENTS -->
+<section id="ui">
+  <div class="chapter">
+    <div class="ch-num">08</div>
+    <h2 class="ch-title">UI Elements &amp; Components</h2>
+    <p class="ch-sub">Every interactive element follows the same hierarchy. Blue means action or high value. Gold means secondary value. Muted means inactive. Nothing is decorative.</p>
+    <div class="ch-rule"></div>
+
+    <div class="ch-num" style="margin-bottom:16px">buttons</div>
+    <div class="btn-row">
+      <button class="btn btn-primary">primary action →</button>
+      <button class="btn btn-secondary">secondary action →</button>
+      <button class="btn btn-ghost">ghost / inactive</button>
+    </div>
+    <div class="note">Button text is always DM Mono, uppercase, 2px+ letter-spacing. Primary is blue fill, black text. Secondary is transparent with a dim border. Ghost is fully transparent.</div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:32px">status pills</div>
+    <div class="pill-row">
+      <span class="pill pill-blue">live · active</span>
+      <span class="pill pill-gold">elite tier</span>
+      <span class="pill pill-gold" style="background:rgba(200,168,106,0.05)">pro tier · review</span>
+      <span class="pill pill-muted">draft · inactive</span>
+      <span class="pill pill-blue" style="background:var(--blue-dim)">most popular</span>
+      <span class="pill pill-green">deal closed</span>
+    </div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:32px">op score display</div>
+    <div class="score-demos">
+      <div class="score-cell">
+        <div class="score-display">
+          <span class="score-num score-num-high">97</span>
+          <div class="score-bar"><div class="score-fill fill-high"></div></div>
+          <span class="score-tag score-tag-high">hot</span>
+        </div>
+        <div class="score-lot">H&amp;B Overstock — Mixed SKU</div>
+        <div class="score-meta">health &amp; beauty · 4,200 units · $0.34/unit</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-display">
+          <span class="score-num score-num-mid">76</span>
+          <div class="score-bar"><div class="score-fill fill-mid"></div></div>
+          <span class="score-tag score-tag-mid">watch</span>
+        </div>
+        <div class="score-lot">F&amp;B Seasonal — Holiday Overrun</div>
+        <div class="score-meta">food &amp; bev · 6,000 units · $0.88/unit</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-display">
+          <span class="score-num score-num-low">52</span>
+          <div class="score-bar"><div class="score-fill fill-low"></div></div>
+          <span class="score-tag score-tag-low">low</span>
+        </div>
+        <div class="score-lot">Electronics Accessories Mixed</div>
+        <div class="score-meta">electronics · 420 units · $3.40/unit</div>
+      </div>
+    </div>
+    <div class="note"><strong>Score thresholds:</strong> ≥80 = blue / hot · 60–79 = gold / watch · &lt;60 = muted / low. Score number is always DM Mono weight 500. The bar is 3px, full-width background at border color, filled by score percentage.</div>
+
+    <div class="ch-num" style="margin-bottom:16px;margin-top:32px">border radius system</div>
+    <div class="radius-row">
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:2px"></div>
+        <div class="radius-label">2px<br>pills</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:3px"></div>
+        <div class="radius-label">3px<br>buttons</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:4px"></div>
+        <div class="radius-label">4px<br>panels</div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:0px"></div>
+        <div class="radius-label">0px<br>tables</div>
+      </div>
+      <div class="radius-item" style="opacity:0.4">
+        <div class="radius-box" style="border-radius:12px;border-color:#b44040"></div>
+        <div class="radius-label" style="color:#b44040">8px+<br>never</div>
+      </div>
+    </div>
+    <div class="note">diva uses minimal border radius. Hard corners for data-dense UI. Slight rounding only for interactive elements. <strong>Never use large rounded corners (8px+)</strong> — they conflict with the precision aesthetic. The brand is sharp, not soft.</div>
+  </div>
+</section>
+
+<!-- 09 IMAGERY -->
+<section id="imagery">
+  <div class="chapter">
+    <div class="ch-num">09</div>
+    <h2 class="ch-title">Imagery Direction</h2>
+    <p class="ch-sub">Photography and visual content standards for all external-facing materials.</p>
+    <div class="ch-rule"></div>
+
+    <div class="imagery-section">
+      <div class="img-cell do-cell">
+        <div class="img-cell-label img-do-label">→ use</div>
+        <div class="img-item do">Dark, high-contrast photography — warehouse interiors, product on pallets, data dashboards.</div>
+        <div class="img-item do">Human moments — handshakes, people in conversation, buyers reviewing inventory in person.</div>
+        <div class="img-item do">Abstract data visualization — grids, score bars, network graphs on dark backgrounds.</div>
+        <div class="img-item do">Product photography — clean, neutral background, sharp focus, no filters.</div>
+        <div class="img-item do">Real UNCS environments — the office, the warehouse, the team. authenticity over stock.</div>
+        <div class="img-item do">Close crops that show texture, density, scale — a pallet is more compelling than a box.</div>
+      </div>
+      <div class="img-cell dont-cell">
+        <div class="img-cell-label img-dont-label">× avoid</div>
+        <div class="img-item dont">Generic tech stock photography — glowing blue hands, AI brain graphics, floating icons.</div>
+        <div class="img-item dont">Bright, saturated lifestyle photography — diva is not a consumer brand.</div>
+        <div class="img-item dont">People on computers in coffee shops — this is B2B enterprise intelligence.</div>
+        <div class="img-item dont">Watermarked or low-resolution imagery in any context.</div>
+        <div class="img-item dont">Competitor logos, third-party brand marks, or platform UI screenshots.</div>
+        <div class="img-item dont">Illustrated characters, cartoons, or mascots — the brand is data-driven, not playful.</div>
+      </div>
+    </div>
+
+    <div class="note"><strong>The visual story is industrial intelligence.</strong> Warehouses are not dirty — they are the source. Pallets are not boring — they are the asset. The photography should make you feel like there's money in that room, and diva knows where to find it.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="brand-footer">
+  <div>
+    <div class="bf-logo">diva<span class="bf-logo-ai">ai</span></div>
+    <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;margin-top:6px">deal intelligence &amp; vendor analytics</div>
+  </div>
+  <div class="bf-meta">
+    brand guide v2.0 · 2026<br>
+    united national consumer suppliers<br>
+    fort lauderdale, florida · confidential
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
